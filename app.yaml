@@ -1,0 +1,25 @@
+runtime: nodejs20
+
+env: standard
+
+instance_class: F1
+
+# Build environment variable - ganti dengan URL backend sebenarnya
+env_variables:
+  REACT_APP_API_URL: "https://YOUR-BACKEND-URL"
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 2
+
+handlers:
+  # Static files
+  - url: /static
+    static_dir: build/static
+    secure: optional
+
+  # All other URLs → React app
+  - url: /.*
+    static_files: build/index.html
+    upload: build/index.html
+    secure: optional
